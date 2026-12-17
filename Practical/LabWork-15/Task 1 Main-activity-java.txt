@@ -1,0 +1,83 @@
+
+package com.yc.multiautocompletetextview;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.MultiAutoCompleteTextView;
+import android.widget.ZoomControls;
+
+public class MainActivity extends Activity {
+
+    AutoCompleteTextView autoCompleteTextView;
+    MultiAutoCompleteTextView multiAutoCompleteTextView;
+    ZoomControls zoomControls;
+
+    String[] countries = {
+            "India",
+            "Australia",
+            "America",
+            "Canada",
+            "China",
+            "Japan",
+            "Germany",
+            "France",
+            "Italy",
+            "Brazil",
+            "Russia",
+            "England",
+            "Nepal",
+            "Bhutan",
+            "Sri Lanka"
+    };
+
+    float textSize = 20;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        autoCompleteTextView =
+                findViewById(R.id.autoCompleteTextView);
+
+        multiAutoCompleteTextView =
+                findViewById(R.id.multiAutoCompleteTextView);
+
+        zoomControls = findViewById(R.id.zoomControls);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                countries
+        );
+
+        // Single Auto Complete TextView
+        autoCompleteTextView.setAdapter(adapter);
+        autoCompleteTextView.setThreshold(1);
+
+        // Multi Auto Complete TextView
+        multiAutoCompleteTextView.setAdapter(adapter);
+        multiAutoCompleteTextView.setTokenizer(
+                new MultiAutoCompleteTextView.CommaTokenizer()
+        );
+        multiAutoCompleteTextView.setThreshold(1);
+
+        // Zoom In
+        zoomControls.setOnZoomInClickListener(v -> {
+            textSize++;
+            autoCompleteTextView.setTextSize(textSize);
+            multiAutoCompleteTextView.setTextSize(textSize);
+        });
+
+        // Zoom Out
+        zoomControls.setOnZoomOutClickListener(v -> {
+            if (textSize > 10) {
+                textSize--;
+                autoCompleteTextView.setTextSize(textSize);
+                multiAutoCompleteTextView.setTextSize(textSize);
+            }
+        });
+    }
+}

@@ -1,0 +1,87 @@
+
+package com.yc.urltoast;
+
+import android.os.Bundle;
+import android.graphics.Color;
+import android.content.res.ColorStateList;
+import android.text.util.Linkify;
+import android.text.method.LinkMovementMethod;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText editTextUrl;
+    Button btnDisplay;
+    TextView textViewUrl;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        editTextUrl = findViewById(R.id.editTextUrl);
+        btnDisplay = findViewById(R.id.btnDisplay);
+        textViewUrl = findViewById(R.id.textViewUrl);
+
+        // Black normally, blue on hover or press
+        int[][] states = new int[][] {
+                new int[] { android.R.attr.state_pressed },
+                new int[] { android.R.attr.state_hovered },
+                new int[] {}
+        };
+
+        int[] colors = new int[] {
+                Color.BLUE,
+                Color.BLUE,
+                Color.BLACK
+        };
+
+        ColorStateList linkColors =
+                new ColorStateList(states, colors);
+
+        textViewUrl.setLinkTextColor(linkColors);
+
+        textViewUrl.setMovementMethod(
+                LinkMovementMethod.getInstance()
+        );
+
+        btnDisplay.setOnClickListener(v -> {
+
+            String url = editTextUrl.getText()
+                    .toString().trim();
+
+            if (url.isEmpty()) {
+
+                Toast.makeText(
+                        MainActivity.this,
+                        "Please enter a URL",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                return;
+            }
+
+            if (!url.startsWith("http://") &&
+                    !url.startsWith("https://")) {
+
+                url = "https://" + url;
+            }
+
+            textViewUrl.setText(url);
+
+            // Make URL clickable
+            Linkify.addLinks(
+                    textViewUrl,
+                    Linkify.WEB_URLS
+            );
+
+            // Apply black and blue link colours
+            textViewUrl.setLinkTextColor(linkColors);
+        });
+    }
+}
